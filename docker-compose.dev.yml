@@ -26,6 +26,7 @@ services:
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.12.2
+    platform: linux/amd64
     container_name: ecommerce_elasticsearch
     restart: unless-stopped
     environment:
@@ -121,6 +122,8 @@ services:
   frontend:
     build:
       context: ../frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: "http://localhost:8080/api/v1"
     container_name: ecommerce_frontend
     depends_on:
       - backend
