@@ -1,0 +1,21 @@
+name: DevOps CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate-compose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Docker version
+        run: docker version
+
+      - name: Validate docker-compose.dev.yml
+        run: docker compose -f devops/docker-compose.dev.yml config
+
