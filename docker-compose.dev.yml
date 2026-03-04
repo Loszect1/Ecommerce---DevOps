@@ -100,7 +100,7 @@ services:
 
   backend:
     build:
-      context: ../backend
+      context: ../Ecommerce---BE-Golang
     container_name: ecommerce_backend
     depends_on:
       db:
@@ -121,7 +121,7 @@ services:
 
   frontend:
     build:
-      context: ../frontend
+      context: ../Ecommerce---Frontend
       args:
         NEXT_PUBLIC_API_BASE_URL: "http://localhost:8080/api/v1"
     container_name: ecommerce_frontend

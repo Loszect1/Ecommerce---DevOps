@@ -17,7 +17,7 @@ services:
 
   backend-tests:
     build:
-      context: ../backend
+      context: ../Ecommerce---BE-Golang
     depends_on:
       db:
         condition: service_healthy
